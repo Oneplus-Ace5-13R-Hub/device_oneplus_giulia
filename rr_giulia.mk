@@ -12,9 +12,16 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/oneplus/giulia/device.mk)
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/rr/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_giulia
+# RR flags
+TARGET_EXCLUDES_AUDIOFX := true
+TARGET_HAS_UDFPS := true
+WITH_GMS := true
+WITH_DUCK_RKP := true
+RR_MAINTAINER := franlop77
+
+PRODUCT_NAME := rr_giulia
 PRODUCT_DEVICE := giulia
 PRODUCT_MANUFACTURER := OnePlus
 PRODUCT_BRAND := OnePlus

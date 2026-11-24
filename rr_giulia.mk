@@ -14,6 +14,9 @@ $(call inherit-product, device/oneplus/giulia/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/rr/config/common_full_phone.mk)
 
+# Disable EPPE
+TARGET_DISABLE_EPPE := true
+
 # RR flags
 TARGET_EXCLUDES_AUDIOFX := true
 TARGET_SUPPORTS_BLUR := true

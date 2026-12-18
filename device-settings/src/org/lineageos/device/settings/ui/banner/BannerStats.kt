@@ -17,7 +17,7 @@ import java.util.Locale
 
 /**
  * Expand-edge inventory reads. No 1 Hz poller. Health is one SOH sample
- * (changes on a charge cycle). SKU is CPH* or PLK*; the model is always 15.
+ * (changes on a charge cycle). SKU is CPH*; the model is always 13R.
  */
 data class BannerSnapshot(
     val ramUsedGb: Float = 0f,
@@ -32,7 +32,7 @@ object BannerFacts {
     private const val CHARGE_FULL = "/sys/class/power_supply/battery/charge_full"
     private const val CHARGE_FULL_DESIGN = "/sys/class/power_supply/battery/charge_full_design"
 
-    /** SKU from product props, uppercased. Infiniti is OnePlus 15. */
+    /** SKU from product props, uppercased. CPH is OnePlus 13R. */
     fun productSku(): String {
         val keys = arrayOf(
             "ro.product.odm.model",
@@ -45,13 +45,12 @@ object BannerFacts {
         )
         val values = keys.map { SystemProperties.get(it, "") }.filter { it.isNotEmpty() }
         val sku = values.firstOrNull {
-            it.startsWith("CPH", ignoreCase = true) ||
-                it.startsWith("PLK", ignoreCase = true)
+            it.startsWith("CPH", ignoreCase = true)
         } ?: values.firstOrNull() ?: return "--"
         return sku.uppercase(Locale.US)
     }
 
-    fun modelName(sku: String): String = "15"
+    fun modelName(sku: String): String = "13R"
 
     fun readVolatile(context: Context): BannerSnapshot {
         val mem = memory()

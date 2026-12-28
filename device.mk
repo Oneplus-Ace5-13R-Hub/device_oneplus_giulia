@@ -113,7 +113,7 @@ PRODUCT_PACKAGES += \
     firmware_wlan_mac.bin_symlink \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
-# Dolby audio stack (Sony Dolby + Sphere Audio/AudioX/spatializer) is inherited
+# Dolby audio stack (Sony Dolby + AudioSphere/spatializer) is inherited
 # from sm8650-common.
 #
 # Inherit from the common OEM chipset makefile.
